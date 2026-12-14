@@ -85,24 +85,51 @@ Source reports are `algorithm_summary.csv` and `final_test_results.csv`. Values 
 
 ## Application Screenshots
 
-<table>
-  <tr>
-    <td width="50%" valign="top"><strong>Asset Analysis</strong><br><a href="screenshots/documentation/silver-asset-analysis.png"><img src="screenshots/documentation/silver-asset-analysis.png" alt="Asset Analysis" width="100%"></a><br>Silver returns, volatility and drawdown.</td>
-    <td width="50%" valign="top"><strong>Economic Analysis</strong><br><a href="screenshots/documentation/economic-analysis.png"><img src="screenshots/documentation/economic-analysis.png" alt="Economic Analysis" width="100%"></a><br>Pearson and Spearman matrices for five indicators.</td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top"><strong>Geopolitical Risk</strong><br><a href="screenshots/documentation/geopolitical-risk.png"><img src="screenshots/documentation/geopolitical-risk.png" alt="Geopolitical Risk" width="100%"></a><br>Monthly GPR indicators and asset return correlations.</td>
-    <td width="50%" valign="top"><strong>Apriori Analysis</strong><br><a href="screenshots/apriori-analysis.png"><img src="screenshots/apriori-analysis.png" alt="Apriori Analysis" width="100%"></a><br>Rule counts and the antecedent-to-outcome network.</td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top"><strong>Clustering Analysis</strong><br><a href="screenshots/documentation/clustering-analysis.png"><img src="screenshots/documentation/clustering-analysis.png" alt="Clustering Analysis" width="100%"></a><br>K-Means and Single Linkage scores and cluster sizes.</td>
-    <td width="50%" valign="top"><strong>Model Laboratory</strong><br><a href="screenshots/model-laboratory.png"><img src="screenshots/model-laboratory.png" alt="Model Laboratory" width="100%"></a><br>Balanced accuracy across eight validation algorithms.</td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top"><strong>AI Predictions</strong><br><a href="screenshots/documentation/ai-predictions.png"><img src="screenshots/documentation/ai-predictions.png" alt="AI Predictions" width="100%"></a><br>Saved next-observation predictions and held-out test metrics.</td>
-    <td width="50%" valign="top"><strong>About these previews</strong><br>The screens show the historical research workflow. Price fields without confirmed sharing permission are masked.</td>
-  </tr>
-</table>
+### Asset Analysis
+
+Silver returns, volatility and drawdown.
+
+<img src="screenshots/documentation/silver-asset-analysis.png" alt="Asset Analysis" width="100%">
+
+### Economic Analysis
+
+Pearson and Spearman matrices for five indicators.
+
+<img src="screenshots/documentation/economic-analysis.png" alt="Economic Analysis" width="100%">
+
+### Geopolitical Risk
+
+Monthly GPR indicators and asset return correlations.
+
+<img src="screenshots/documentation/geopolitical-risk.png" alt="Geopolitical Risk" width="100%">
+
+### Apriori Analysis
+
+Rule counts and the antecedent-to-outcome network.
+
+<img src="screenshots/apriori-analysis.png" alt="Apriori Analysis" width="100%">
+
+### Clustering Analysis
+
+K-Means and Single Linkage scores and cluster sizes.
+
+<img src="screenshots/documentation/clustering-analysis.png" alt="Clustering Analysis" width="100%">
+
+### Model Laboratory
+
+Balanced accuracy across eight validation algorithms.
+
+<img src="screenshots/model-laboratory.png" alt="Model Laboratory" width="100%">
+
+### AI Predictions
+
+Saved next-observation predictions and held-out test metrics.
+
+<img src="screenshots/documentation/ai-predictions.png" alt="AI Predictions" width="100%">
+
+### About these previews
+
+The screens show the historical research workflow. Price fields without confirmed sharing permission are masked.
 
 ## System Architecture
 

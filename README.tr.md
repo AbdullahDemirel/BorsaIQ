@@ -85,24 +85,51 @@ Kaynak raporlar `algorithm_summary.csv` ve `final_test_results.csv`. Değerler g
 
 ## Uygulama Ekranları
 
-<table>
-  <tr>
-    <td width="50%" valign="top"><strong>Varlık Analizi</strong><br><a href="screenshots/documentation/silver-asset-analysis.png"><img src="screenshots/documentation/silver-asset-analysis.png" alt="Varlık Analizi" width="100%"></a><br>Gümüş getirileri, volatilite ve zirveden düşüş.</td>
-    <td width="50%" valign="top"><strong>Ekonomik Analiz</strong><br><a href="screenshots/documentation/economic-analysis.png"><img src="screenshots/documentation/economic-analysis.png" alt="Ekonomik Analiz" width="100%"></a><br>Beş gösterge için Pearson ve Spearman matrisleri.</td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top"><strong>Jeopolitik Risk</strong><br><a href="screenshots/documentation/geopolitical-risk.png"><img src="screenshots/documentation/geopolitical-risk.png" alt="Jeopolitik Risk" width="100%"></a><br>Aylık GPR göstergeleri ve varlık getirisi korelasyonları.</td>
-    <td width="50%" valign="top"><strong>Apriori Analizi</strong><br><a href="screenshots/apriori-analysis.png"><img src="screenshots/apriori-analysis.png" alt="Apriori Analizi" width="100%"></a><br>Kural sayıları ve öncülleri sonuçlara bağlayan ağ.</td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top"><strong>Kümeleme Analizi</strong><br><a href="screenshots/documentation/clustering-analysis.png"><img src="screenshots/documentation/clustering-analysis.png" alt="Kümeleme Analizi" width="100%"></a><br>K-Means ve Single Linkage skorları ile küme büyüklükleri.</td>
-    <td width="50%" valign="top"><strong>Model Laboratuvarı</strong><br><a href="screenshots/model-laboratory.png"><img src="screenshots/model-laboratory.png" alt="Model Laboratuvarı" width="100%"></a><br>Sekiz algoritmanın doğrulama deneylerindeki dengeli doğruluğu.</td>
-  </tr>
-  <tr>
-    <td width="50%" valign="top"><strong>Yapay Zekâ Tahminleri</strong><br><a href="screenshots/documentation/ai-predictions.png"><img src="screenshots/documentation/ai-predictions.png" alt="Yapay Zekâ Tahminleri" width="100%"></a><br>Sonraki gözlem için kaydedilmiş tahminler ve ayrı test metrikleri.</td>
-    <td width="50%" valign="top"><strong>Görseller hakkında</strong><br>Ekranlar tarihsel araştırma akışını gösterir. Paylaşım izni doğrulanmayan fiyat alanları maskelidir.</td>
-  </tr>
-</table>
+### Varlık Analizi
+
+Gümüş getirileri, volatilite ve zirveden düşüş.
+
+<img src="screenshots/documentation/silver-asset-analysis.png" alt="Varlık Analizi" width="100%">
+
+### Ekonomik Analiz
+
+Beş gösterge için Pearson ve Spearman matrisleri.
+
+<img src="screenshots/documentation/economic-analysis.png" alt="Ekonomik Analiz" width="100%">
+
+### Jeopolitik Risk
+
+Aylık GPR göstergeleri ve varlık getirisi korelasyonları.
+
+<img src="screenshots/documentation/geopolitical-risk.png" alt="Jeopolitik Risk" width="100%">
+
+### Apriori Analizi
+
+Kural sayıları ve öncülleri sonuçlara bağlayan ağ.
+
+<img src="screenshots/apriori-analysis.png" alt="Apriori Analizi" width="100%">
+
+### Kümeleme Analizi
+
+K-Means ve Single Linkage skorları ile küme büyüklükleri.
+
+<img src="screenshots/documentation/clustering-analysis.png" alt="Kümeleme Analizi" width="100%">
+
+### Model Laboratuvarı
+
+Sekiz algoritmanın doğrulama deneylerindeki dengeli doğruluğu.
+
+<img src="screenshots/model-laboratory.png" alt="Model Laboratuvarı" width="100%">
+
+### Yapay Zekâ Tahminleri
+
+Sonraki gözlem için kaydedilmiş tahminler ve ayrı test metrikleri.
+
+<img src="screenshots/documentation/ai-predictions.png" alt="Yapay Zekâ Tahminleri" width="100%">
+
+### Görseller hakkında
+
+Ekranlar tarihsel araştırma akışını gösterir. Paylaşım izni doğrulanmayan fiyat alanları maskelidir.
 
 ## Sistem Mimarisi
 
