@@ -172,13 +172,35 @@ BorsaIQ/
 ├── README.md
 ├── README.tr.md
 ├── requirements-colab.txt
-├── ml/notebooks/BorsaIQ_GitHub.ipynb
+├── ml/notebooks/         # Colab workflow and execution order
+│   └── BorsaIQ_GitHub.ipynb
+├── research/             # data preparation, analysis, training and evaluation
+├── interface/            # terminal template, styles, scripts and Colab bindings
 └── screenshots/
     ├── borsaiq-banner.png
     ├── apriori-analysis.png
     ├── model-laboratory.png
     └── documentation/  # six adapted screen previews
 ```
+
+### Research source
+
+The following cell numbers refer to the checked-in notebook and start at 1. Each Python extract marks its source cells with `# %% Cell N`. The notebook remains the execution entry point. The extracts use shared Colab variables and Drive paths, and several stages read files produced by earlier cells.
+
+| Notebook cells | Source in `research/` |
+| :--- | :--- |
+| 2, 4, 6, 8, 10 | `gold_baseline_experiment.py` for the initial gold experiment and model export |
+| 12–16, 18–22, 24–27 | `data_preparation.py`, `exploratory_analysis.py`, `feature_engineering.py` for cleaning, exploratory analysis, targets and chronological splits |
+| 29–32, 34–39 | `apriori.py`, `clustering.py` for association rules, K-Means and Single Linkage |
+| 41–46 | `decision_tree_workflow.py` for data setup (41) and comparison (46), with `decision_tree_id3.py`, `decision_tree_c45.py`, `decision_tree_gini.py` and `decision_tree_twoing.py` for cells 42–45 |
+| 48–53, 54–56 | `knn.py`, `return_regression.py` for KNN validation and numerical return models |
+| 58, 59, 60, 61–65, 66 | `logistic_regression.py`, `random_forest.py`, `xgboost_classifier.py`, `model_evaluation.py`, `model_artifacts.py` for training, model comparison, held-out testing and artifact handling |
+
+### Financial terminal source
+
+The terminal source comes from cells 69–92. The earlier Gradio prototypes (67–68) remain in the notebook. `interface/terminal_templates.py` reads the HTML template `terminal.html.in`, base stylesheet `terminal.css` and browser code `terminal.js`. The AI panel and premium upgrade each have separate CSS and JavaScript files. Template placeholders receive the runtime payload from the notebook. The HTML template contains no embedded price observations.
+
+The Python extracts cover payload construction (69), template loading (70–71), price, report and prediction inputs (73–77), the AI panel (78), the premium upgrade (82), report checks and updates (84–85, 87–89), and final checks (91–92). The display and Colab serving cells (72, 79–81, 83, 86, 90) run at their original positions among those stages. This flow depends on earlier research state or separately authorized data, reports and models. The extracted files were checked for syntax. Standalone execution and end-to-end browser behavior remain unverified.
 
 ## Google Colab Setup
 

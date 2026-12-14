@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>__BIQ_CSS__</style>
+</head>
+
+<body>
+
+<div class="app" id="app">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-logo">
+                <svg viewBox="0 0 36 36">
+                    <path d="M18 2 32 10 32 26 18 34 4 26 4 10Z"/>
+                    <path d="M10 23 15 17 20 20 27 11"/>
+                    <path d="M22 11H27V16"/>
+                    <path d="M11 26H25" opacity=".5"/>
+                </svg>
+            </div>
+
+            <div class="brand-name">Borsa<b>IQ</b></div>
+
+        </div>
+
+        <nav class="nav" id="navigation"></nav>
+
+        <div class="side-bottom">
+            <button class="nav-btn" id="collapseNav"
+                title="Menüyü aç veya kapat">
+                <span id="collapseIcon"></span>
+                <span class="nav-label">Menüyü daralt</span>
+            </button>
+        </div>
+
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+
+            <div class="top-left">
+
+                <button class="icon-btn" id="menuButton"
+                    title="Navigasyon"></button>
+
+                <div class="wordmark">Borsa<span>IQ</span></div>
+
+                <div class="divider"></div>
+
+                <div class="breadcrumb" id="breadcrumb">
+                    Genel Bakış
+                </div>
+
+            </div>
+
+            <div class="top-right">
+
+                <div class="status">
+                    <span class="dot"></span>
+                    <span id="dataStatus">Veri bekleniyor</span>
+                </div>
+
+                <span class="clock muted mono" id="clock"></span>
+
+                <button class="icon-btn" id="focusButton"
+                    title="Grafik odak modu"></button>
+
+            </div>
+
+        </header>
+
+        <div class="ticker" id="ticker"></div>
+
+        <div class="workspace">
+
+            <section class="content" id="content"></section>
+
+            <aside class="rightbar" id="rightbar"></aside>
+
+        </div>
+
+        <footer class="bottom-bar">
+
+            <span>BorsaIQ · Finansal Veri Madenciliği</span>
+
+            <span id="bottomStatus">Tarihsel veri çalışma alanı</span>
+
+            <span>Akademik araştırma · Yatırım tavsiyesi değildir</span>
+
+        </footer>
+
+    </main>
+
+</div>
+
+<script>__BIQ_SCRIPT__</script>
+
+</body>
+</html>

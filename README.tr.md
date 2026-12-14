@@ -172,13 +172,35 @@ BorsaIQ/
 ├── README.md
 ├── README.tr.md
 ├── requirements-colab.txt
-├── ml/notebooks/BorsaIQ_GitHub.ipynb
+├── ml/notebooks/         # Colab akışı ve çalışma sırası
+│   └── BorsaIQ_GitHub.ipynb
+├── research/             # veri hazırlama, analiz, eğitim ve değerlendirme
+├── interface/            # terminal şablonu, stiller, betikler ve Colab bağlantıları
 └── screenshots/
     ├── borsaiq-banner.png
     ├── apriori-analysis.png
     ├── model-laboratory.png
     └── documentation/  # altı düzenlenmiş ekran önizlemesi
 ```
+
+### Araştırma kaynak kodu
+
+Aşağıdaki hücre numaraları depodaki notebook’a aittir ve 1’den başlar. Python dosyalarında kaynak hücreler `# %% Cell N` ile işaretlidir. Çalıştırma için notebook kullanılır. Ayrılan kodlar Colab oturumundaki ortak değişkenleri ve Drive yollarını kullanır. Bazı aşamalar önceki hücrelerin ürettiği dosyaları okur.
+
+| Notebook hücreleri | `research/` altındaki kaynak dosyalar |
+| :--- | :--- |
+| 2, 4, 6, 8, 10 | `gold_baseline_experiment.py` ile ilk altın deneyi ve model dışa aktarımı |
+| 12–16, 18–22, 24–27 | `data_preparation.py`, `exploratory_analysis.py`, `feature_engineering.py` ile veri temizleme, keşifsel analiz, hedefler ve kronolojik ayrımlar |
+| 29–32, 34–39 | `apriori.py`, `clustering.py` ile birliktelik kuralları, K-Means ve Single Linkage |
+| 41–46 | Veri hazırlığı (41) ve karşılaştırma (46) için `decision_tree_workflow.py`. 42–45. hücreler için `decision_tree_id3.py`, `decision_tree_c45.py`, `decision_tree_gini.py` ve `decision_tree_twoing.py` |
+| 48–53, 54–56 | KNN doğrulaması ve sayısal getiri modelleri için `knn.py`, `return_regression.py` |
+| 58, 59, 60, 61–65, 66 | Eğitim, model karşılaştırması, ayrılmış test ve model dosyası işlemleri için `logistic_regression.py`, `random_forest.py`, `xgboost_classifier.py`, `model_evaluation.py`, `model_artifacts.py` |
+
+### Finans terminali kaynak kodu
+
+Terminal kaynakları 69–92. hücrelerden ayrıldı. Önceki Gradio prototipleri (67–68) notebook’ta duruyor. `interface/terminal_templates.py`, `terminal.html.in` HTML şablonunu, `terminal.css` temel stil dosyasını ve `terminal.js` tarayıcı kodunu okur. Yapay zekâ paneli ve premium güncellemesi kendi CSS ve JavaScript dosyalarına sahiptir. Şablondaki yer tutuculara veriler çalıştırma sırasında notebook’tan aktarılır. HTML şablonuna fiyat gözlemleri gömülmedi.
+
+Python dosyaları veri paketini oluşturma (69), şablon yükleme (70–71), fiyat, rapor ve tahmin girdileri (73–77), yapay zekâ paneli (78), premium güncellemesi (82), rapor kontrolleri ve bağlantı güncellemeleri (84–85, 87–89) ile son kontrolleri (91–92) kapsar. Görüntüleme ve Colab sunucu hücreleri (72, 79–81, 83, 86, 90) bu aşamalar arasında notebook’taki yerlerinde çalışır. Akış önceki araştırma hücrelerinin durumuna veya ayrı olarak izinli veri, rapor ve modellere bağlıdır. Ayrılan dosyaların sözdizimi kontrol edildi. Bağımsız çalıştırma ve tarayıcıda uçtan uca davranış doğrulanmadı.
 
 ## Google Colab Kurulumu
 
