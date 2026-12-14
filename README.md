@@ -1,4 +1,4 @@
-<img src="screenshots/borsaiq-banner.png" alt="BorsaIQ project banner" width="620">
+<img src="screenshots/borsaiq-banner.png" alt="BorsaIQ project banner" width="100%">
 
 **[English](README.md)** | [Türkçe](README.tr.md)
 
