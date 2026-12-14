@@ -1,6 +1,6 @@
-<img src="screenshots/borsaiq-banner.png" alt="BorsaIQ project banner" width="100%">
+<img src="screenshots/borsaiq-banner.png" alt="BorsaIQ project banner" width="620">
 
-[English](README.md) | [Türkçe](README.tr.md)
+**[English](README.md)** | [Türkçe](README.tr.md)
 
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![Google Colab](https://img.shields.io/badge/Google%20Colab-F9AB00?style=flat-square&logo=googlecolab&logoColor=black) ![scikit-learn](https://img.shields.io/badge/scikit--learn-E66D16?style=flat-square&logo=scikitlearn&logoColor=white) ![XGBoost](https://img.shields.io/badge/XGBoost-2B6A4A?style=flat-square) ![Pandas](https://img.shields.io/badge/Pandas-150458?style=flat-square&logo=pandas&logoColor=white) ![NumPy](https://img.shields.io/badge/NumPy-013243?style=flat-square&logo=numpy&logoColor=white) ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white) ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
 
