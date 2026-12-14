@@ -1,0 +1,20 @@
+# Versions verified by the original Colab environment check and model export.
+numpy==2.4.6
+pandas==2.2.3
+scipy==1.16.3
+scikit-learn==1.6.1
+joblib==1.6.0
+threadpoolctl==3.8.0
+cloudpickle==3.1.3
+xgboost==3.4.1
+
+# Notebook imports and Excel readers selected through pandas.
+ipython
+matplotlib
+seaborn
+openpyxl
+xlrd==2.0.2
+
+# Earlier Gradio and Plotly dashboard cells.
+gradio
+plotly
