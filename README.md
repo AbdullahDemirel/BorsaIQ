@@ -1,114 +1,177 @@
-<img src="screenshots/borsaiq-banner.png" alt="BorsaIQ tanıtım bannerı" width="100%">
+<img src="screenshots/borsaiq-banner.png" alt="BorsaIQ project banner" width="100%">
 
-*Banner üzerindeki grafik ve fiyat değişimleri temsilidir.*
+[English](README.md) | [Türkçe](README.tr.md)
+
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![Google Colab](https://img.shields.io/badge/Google%20Colab-F9AB00?style=flat-square&logo=googlecolab&logoColor=black) ![scikit-learn](https://img.shields.io/badge/scikit--learn-E66D16?style=flat-square&logo=scikitlearn&logoColor=white) ![XGBoost](https://img.shields.io/badge/XGBoost-2B6A4A?style=flat-square) ![Pandas](https://img.shields.io/badge/Pandas-150458?style=flat-square&logo=pandas&logoColor=white) ![NumPy](https://img.shields.io/badge/NumPy-013243?style=flat-square&logo=numpy&logoColor=white) ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white) ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
 
 # BorsaIQ
 
-BorsaIQ, altı finansal varlığın tarihsel davranışını inceleyen akademik bir veri madenciliği projesidir. Veri hazırlamadan sınıflandırma ve nihai teste kadar bütün araştırma akışı Google Colab üzerinde yürütüldü. Sonuçlar tarayıcıda çalışan bir finans terminalinde incelenebilir.
+BorsaIQ brings data mining and machine learning research on six financial assets into an interactive financial terminal. Explore historical market behavior, macroeconomic relationships, and held-out model performance from one interface.
 
-[Araştırma ve mimari](#araştırma-ve-mimari) · [Nihai test](#nihai-test) · [Ekran galerisi](#ekran-görüntüleri) · [Colab'da çalıştırma](#google-colabda-çalıştırma)
+## Market Overview
 
-| Kapsam | Sonuç |
-|---|---:|
-| Tarihsel fiyat gözlemi | 35.667 |
-| Varlık | Altın, gümüş, Brent, WTI, USD/TRY ve EUR/TRY |
-| Son tarihsel fiyat gözlemi | 11 Aralık 2026 |
-| Sınıflandırma karşılaştırması | 8 algoritma × 6 varlık = 48 deney |
-| Nihai model / ayrılmış test gözlemi | 6 / 5.347 |
-| Colab sistem kontrolleri | 103/103 başarılı, 4 bilimsel uyarı |
+<img src="screenshots/documentation/market-overview.png" alt="BorsaIQ Market Overview with candlestick chart and watchlist" width="100%">
 
-## Araştırma ve mimari
+*Banner market graphics are illustrative. The terminal preview masks price and volume fields without confirmed sharing permission.*
 
-`Kaynak dosyalar → Temizleme ve özellikler → EDA, Apriori ve kümeleme → Kronolojik doğrulama → Nihai test → Finans terminali`
+## Research Highlights
 
-- **Veri hazırlama** — Tarih ve değer kontrolleri, varlık bazlı özellik mühendisliği, farklı frekanstaki ekonomik ve jeopolitik göstergelerin zaman uyumlu birleştirilmesi.
-- **Keşifsel analiz** — Pearson ve Spearman korelasyonları, FED faiz rejimleri, günlük ve aylık jeopolitik risk karşılaştırmaları.
-- **Veri madenciliği** — Apriori ile destek, güven ve lift. K-Means ve Single Linkage ile küme davranışı ve Silhouette incelemesi. Regresyon deneyleri ayrı bir araştırma koludur.
-- **Sınıflandırma** — ID3, C4.5, Gini, Twoing, KNN, Logistic Regression, Random Forest ve XGBoost. Tahmin hedefi bir sonraki mevcut fiyat gözleminin **yükseliş, sabit veya düşüş** sınıfıdır.
+| Measure | Value |
+| :--- | ---: |
+| Historical price observations | 35,667 |
+| Financial assets | 6 |
+| Classification algorithms | 8 |
+| Model comparisons | 48 |
+| Final models | 6 |
+| Held-out test observations | 5,347 |
+| Financial terminal pages | 8 |
+| Successful system checks | 103 |
 
-Araştırma kodu Python 3.13 ve Google Colab üzerinde pandas, NumPy, SciPy, scikit-learn, XGBoost, Matplotlib ve Seaborn kullanır. Model serileştirmesinde joblib ve cloudpickle kullanılır. Notebook önceki Gradio ve Plotly denemelerini de içerir. Nihai terminal HTML, CSS, JavaScript ve Canvas ile çalışır.
+## Research Design
 
-Spring Boot, FastAPI, React ve PostgreSQL çalışmaları erken web entegrasyonu kaynaklarıdır. Bu servislerin birlikte çalışması ve PostgreSQL'e tahmin kaydı uçtan uca doğrulanmadı. Tamamlanan araştırma akışı ve 103 Colab kontrolü bu web bileşenlerinin entegrasyon kapsamına girmez.
+The study covers gold, silver, Brent, WTI, USD/TRY and EUR/TRY. The last price observation is **11 December 2026**. Models classify the direction of the next available price observation as up, flat or down. Training, validation and final testing use chronological splits.
 
-## Veri kaynakları ve erişim
-
-| Kaynak | Kullanım |
-|---|---|
-| Aethereal Commodity Prices | Altın, gümüş, Brent ve WTI vadeli işlem fiyatları |
-| TCMB EVDS | USD/TRY ve EUR/TRY döviz alış serileri |
-| FRED | CPIAUCSL, FEDFUNDS ve DTWEXBGS |
-| Caldara–Iacoviello GPR | Günlük ve aylık jeopolitik risk serileri |
-| Kaggle tarihsel kur arşivi | Kur karşılaştırması için yardımcı kaynak |
-
-Kaynakların erişim, atıf ve yeniden dağıtım şartları farklıdır. Akademik kullanım, yeniden dağıtım iznini kendiliğinden sağlamaz. Ham ve işlenmiş veriler, ayrıntılı raporlar, eğitilmiş ağırlıklar ve fiyat verisi gömülü terminal çıktıları dağıtım paketine dahil edilmez. KNN artefaktları eğitim örneklerini içerebilir.
-
-## Doğrulama sonuçları
-
-Her algoritma için altı varlığın ortalaması. Sıra, doğrulama Makro F1 değerine göre verilmiştir.
-
-| Algoritma | Deney | Doğruluk | Dengeli doğruluk | Makro F1 |
-|---|---:|---:|---:|---:|
-| KNN | 6 | %55,16 | %38,27 | 0,376 |
-| Random Forest | 6 | %55,99 | %36,98 | 0,368 |
-| XGBoost | 6 | %55,64 | %36,76 | 0,366 |
-| ID3 | 6 | %55,22 | %36,05 | 0,358 |
-| Gini | 6 | %55,57 | %35,56 | 0,339 |
-| Logistic Regression | 6 | %55,42 | %35,34 | 0,337 |
-| Twoing | 6 | %54,62 | %34,86 | 0,331 |
-| C4.5 | 6 | %55,20 | %35,17 | 0,323 |
-
-## Nihai test
-
-| Varlık | Model | Test gözlemi | Doğruluk | Dengeli doğruluk | Makro F1 | En güçlü baseline Makro F1 |
-|---|---|---:|---:|---:|---:|---:|
-| Altın | Gini | 989 | %53,08 | %35,56 | 0,354 | 0,323 |
-| Gümüş | KNN | 989 | %51,77 | %51,51 | 0,343 | 0,320 |
-| Brent | XGBoost | 723 | %50,62 | %33,74 | 0,339 | 0,320 |
-| WTI | KNN | 990 | %50,71 | %33,72 | 0,336 | 0,327 |
-| USD/TRY | ID3 | 828 | %78,38 | %36,16 | 0,359 | 0,387 |
-| EUR/TRY | Random Forest | 828 | %54,47 | %34,19 | 0,318 | 0,339 |
-
-Dört model Makro F1'de en güçlü baseline'ı geçti. USD/TRY ve EUR/TRY için Persistence baseline'ı daha yüksek Makro F1 verdi. USD/TRY'nin %78,38 doğruluğuna %36,16 dengeli doğruluk eşlik ediyor. Sınıflar arası performansı değerlendirmek için iki metriği ve Makro F1'i birlikte okumak gerekir.
-
-Tabloların yerel kaynakları `reports/model_comparison/algorithm_summary.csv` ve `reports/final_test/final_test_results.csv`. Sonuçlar okunabilirlik için yuvarlandı.
-
-## Kümeleme deneyleri
-
-| Deney | Altın, gümüş, Brent, WTI | USD/TRY, EUR/TRY |
-|---|---:|---:|
-| K-Means merkezleri ve profilleri | Sabit K=3 | Sabit K=3 |
-| Seçilen K ile algoritma karşılaştırması | K=2 | K=3 |
-
-Dört bilimsel uyarı, ilk gruptaki dört varlıkta bu iki deneyin K değerlerinin farklı olduğunu bildirir. Merkezler standardizasyonun tersi uygulanarak özellik ölçeğine dönüştürülür. Getiriler ve SMA'ya uzaklıklar yüzde, volatilite ise yüzde cinsinden tek gözlem getirilerinin 20 gözlemlik standart sapmasıdır. RSI 0–100 puan, Bollinger konumu birimsizdir ve bantların dışındaki fiyatlarda 0–1 aralığını aşabilir.
-
-Single Linkage en büyük kümeye gözlemlerin yaklaşık %99,95–%99,98'ini topladı. Yüksek Silhouette değerleri bu dengesiz küme yapısıyla birlikte değerlendirilmelidir. Kaynak raporlar `kmeans_summary.csv`, `kmeans_centroids.csv`, `optimal_k_summary.csv` ve `algorithm_comparison.csv`.
-
-## Finans terminali
-
-Sekiz sayfa tarihsel fiyat grafikleri, varlık analizi, ekonomik göstergeler, GPR, Apriori, kümeleme, model laboratuvarı ve tahmin kartlarını bir araya getirir. Gerçek OHLC ve hacim olan serilerde mum ve hacim panelleri bulunur. Teknik göstergeler SMA 20/50/200, Bollinger bantları, MACD ve RSI'dır. Terminal canlı finansal veri çekmez.
-
-### Ekran görüntüleri
-
-| Apriori Analizi | Model Laboratuvarı |
+| Source | Role |
 | :--- | :--- |
-| [![Apriori kurallarının özeti ve birliktelik ağı](screenshots/apriori-analysis.png)](screenshots/apriori-analysis.png) | [![Sekiz algoritmanın dengeli doğruluk karşılaştırması](screenshots/model-laboratory.png)](screenshots/model-laboratory.png) |
-| Birliktelik ağı, güçlü ve doğrulanmış kural sayıları. | Altı varlık için doğrulama deneyleri ve dengeli doğruluk matrisi. |
+| Aethereal Commodity Prices | Historical precious metal and oil futures |
+| TCMB EVDS | USD/TRY and EUR/TRY buying rates |
+| FRED | CPIAUCSL, FEDFUNDS and DTWEXBGS |
+| Caldara–Iacoviello GPR | Daily and monthly geopolitical risk measures |
+| Kaggle historical FX archive | Auxiliary FX comparison |
 
-## Google Colab'da çalıştırma
+## Data Mining Methodology
 
-1. [Çıktıları temizlenmiş notebook'u](ml/notebooks/BorsaIQ_GitHub.ipynb) Google Colab'a yükleyin. CPU çalışma zamanı yeterlidir.
-2. Google Drive'da `MyDrive/BorsaIQ/data/raw/` altında erişim izniniz olan özgün dosyaları bulundurun. Notebook'un beklediği dosya adları Drive bağlama ve veri okuma hücrelerinde yazılıdır. Mevcut çalışmayı tekrar açmak için izinli özel kopyanızdaki `data/processed/`, `reports/` ve `models/final/` dizinlerini aynı proje köküne yerleştirin.
-3. [Colab bağımlılık listesini](requirements-colab.txt) kontrol edin. Notebook'un erken ortam denetimi Python 3.13 ve belirli paket sürümlerini bekler. Liste, ölçülen sürümleri ve sürümü sabitlenmemiş diğer bağımlılıkları içerir.
-4. Eğitimleri yeniden üretmek için hücreleri notebook sırasıyla çalıştırın. Yalnızca mevcut sonuçları incelemek istiyorsanız Drive'ı bağladıktan sonra saklanan özel artefaktları kullanın, HTML terminaline ait hücreler ve rapor bağlantılarıyla ilerleyin. Ayrı sekme için notebook'un mevcut Colab sunucu başlatıcısını kullanın. Önceki Gradio denemesinde `share=True` var. Özel verilerle bu prototip hücresini atlayın.
-5. Kaydedilmiş modelleri yalnızca kendi güvenilir dışa aktarımınızdan yükleyin. Temiz notebook eğitim verileri, model dosyaları ve kaydedilmiş sonuçlar olmadan tüm akışı yeniden üretemez.
+- **Data preparation:** check dates and values, align different frequencies and build asset-specific features.
+- **Exploratory analysis:** Pearson and Spearman correlations, FED rate regimes and daily or monthly GPR comparisons.
+- **Pattern discovery:** Apriori support, confidence and lift; K-Means and Single Linkage cluster diagnostics.
+- **Classification:** compare eight algorithms across the six assets. Regression experiments form a separate analysis.
 
-## Testler ve sınırlamalar
+## Model Comparison
 
-- Colab nihai sistem kontrol çıktısında **103 başarılı, 0 başarısız kontrol ve 4 bilimsel uyarı** kayıtlıdır. Bu sayı yazılım ve veri kontrollerini özetler. Sınıflandırma başarısı ayrı test tablosunda yer alır.
-- Makroekonomik serilerin gerçek yayımlanma tarihleri ve geçmiş revizyonları tam doğrulanmadı. Ekonomik ve jeopolitik ilişkiler gözlemseldir ve nedensellik kanıtı sunmaz.
-- Ölçülen sonuçlar tarihsel ayrımlara, veri kapsamına ve sınıf dağılımına bağlıdır. Model olasılıkları kalibre edilmiş güven olarak yorumlanmamalıdır.
-- Proje akademik araştırma amaçlıdır ve yatırım tavsiyesi sunmaz.
+Mean validation metrics across six assets, ordered by Macro F1.
 
-## Gelecek çalışmalar
+| Algorithm | Runs | Accuracy | Balanced accuracy | Macro F1 |
+| :--- | ---: | ---: | ---: | ---: |
+| KNN | 6 | 55.16% | 38.27% | 0.376 |
+| Random Forest | 6 | 55.99% | 36.98% | 0.368 |
+| XGBoost | 6 | 55.64% | 36.76% | 0.366 |
+| ID3 | 6 | 55.22% | 36.05% | 0.358 |
+| Gini | 6 | 55.57% | 35.56% | 0.339 |
+| Logistic Regression | 6 | 55.42% | 35.34% | 0.337 |
+| Twoing | 6 | 54.62% | 34.86% | 0.331 |
+| C4.5 | 6 | 55.20% | 35.17% | 0.323 |
 
-Gerçek yayın takvimleri ve revizyon serileriyle zaman uyumunu denetlemek, farklı dönemlerde ileri yürüyen değerlendirme yapmak, veri hakları doğrulanan demo çıktıları hazırlamak ve ayrık web bileşenlerinin uçtan uca entegrasyonunu tamamlamak.
+## Final Test Results
+
+| Asset | Model | Test observations | Accuracy | Balanced accuracy | Macro F1 | Strongest baseline Macro F1 |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Gold | Gini | 989 | 53.08% | 35.56% | 0.354 | 0.323 |
+| Silver | KNN | 989 | 51.77% | 51.51% | 0.343 | 0.320 |
+| Brent | XGBoost | 723 | 50.62% | 33.74% | 0.339 | 0.320 |
+| WTI | KNN | 990 | 50.71% | 33.72% | 0.336 | 0.327 |
+| USD/TRY | ID3 | 828 | 78.38% | 36.16% | 0.359 | 0.387 |
+| EUR/TRY | Random Forest | 828 | 54.47% | 34.19% | 0.318 | 0.339 |
+
+Four models exceeded the strongest baseline on Macro F1. Persistence performed better for USD/TRY and EUR/TRY. USD/TRY reached 78.38% accuracy and 36.16% balanced accuracy, so the metrics should be read together.
+
+Source reports are `algorithm_summary.csv` and `final_test_results.csv`. Values are rounded for presentation.
+
+## Financial Terminal Features
+
+- Historical candlesticks where OHLC is available, volume panels, SMA 20/50/200, Bollinger Bands, MACD and RSI.
+- Asset watchlist, period returns, volatility, drawdown and normalized performance.
+- Macroeconomic and GPR matrices, Apriori network and clustering diagnostics.
+- Validation comparison, held-out metrics and saved prediction cards for six assets.
+
+## Application Screenshots
+
+<table>
+  <tr>
+    <td width="50%" valign="top"><strong>Asset Analysis</strong><br><a href="screenshots/documentation/silver-asset-analysis.png"><img src="screenshots/documentation/silver-asset-analysis.png" alt="Asset Analysis" width="100%"></a><br>Silver returns, volatility and drawdown.</td>
+    <td width="50%" valign="top"><strong>Economic Analysis</strong><br><a href="screenshots/documentation/economic-analysis.png"><img src="screenshots/documentation/economic-analysis.png" alt="Economic Analysis" width="100%"></a><br>Pearson and Spearman matrices for five indicators.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><strong>Geopolitical Risk</strong><br><a href="screenshots/documentation/geopolitical-risk.png"><img src="screenshots/documentation/geopolitical-risk.png" alt="Geopolitical Risk" width="100%"></a><br>Monthly GPR indicators and asset return correlations.</td>
+    <td width="50%" valign="top"><strong>Apriori Analysis</strong><br><a href="screenshots/apriori-analysis.png"><img src="screenshots/apriori-analysis.png" alt="Apriori Analysis" width="100%"></a><br>Rule counts and the antecedent-to-outcome network.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><strong>Clustering Analysis</strong><br><a href="screenshots/documentation/clustering-analysis.png"><img src="screenshots/documentation/clustering-analysis.png" alt="Clustering Analysis" width="100%"></a><br>K-Means and Single Linkage scores and cluster sizes.</td>
+    <td width="50%" valign="top"><strong>Model Laboratory</strong><br><a href="screenshots/model-laboratory.png"><img src="screenshots/model-laboratory.png" alt="Model Laboratory" width="100%"></a><br>Balanced accuracy across eight validation algorithms.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><strong>AI Predictions</strong><br><a href="screenshots/documentation/ai-predictions.png"><img src="screenshots/documentation/ai-predictions.png" alt="AI Predictions" width="100%"></a><br>Saved next-observation predictions and held-out test metrics.</td>
+    <td width="50%" valign="top"><strong>About these previews</strong><br>The screens show the historical research workflow. Price fields without confirmed sharing permission are masked.</td>
+  </tr>
+</table>
+
+## System Architecture
+
+```mermaid
+flowchart TD
+    Sources --> Clean
+    Clean --> Features
+    Features --> EDA
+    Features --> Mining
+    Features --> Train
+    Train --> Eval
+    EDA --> Terminal
+    Mining --> Terminal
+    Eval --> Terminal
+    Sources["Data sources"]
+    Clean["Cleaning and time alignment"]
+    Features["Feature engineering"]
+    EDA["Exploratory analysis"]
+    Mining["Apriori and clustering"]
+    Train["Chronological splits and training"]
+    Eval["Validation and final test"]
+    Terminal["Financial terminal"]
+```
+
+## Technology Stack
+
+| Layer | Technologies |
+| :--- | :--- |
+| Research environment | Python 3.13, Google Colab |
+| Data and modeling | pandas, NumPy, SciPy, scikit-learn, XGBoost |
+| Analysis visuals and serialization | Matplotlib, Seaborn, joblib, cloudpickle |
+| Financial terminal | HTML5, CSS3, JavaScript, Canvas |
+
+Spring Boot, FastAPI, React and PostgreSQL belong to an unfinished web integration. The completed terminal runs through the Colab workflow.
+
+## Repository Structure
+
+```text
+BorsaIQ/
+├── README.md
+├── README.tr.md
+├── requirements-colab.txt
+├── ml/notebooks/BorsaIQ_GitHub.ipynb
+└── screenshots/
+    ├── borsaiq-banner.png
+    ├── apriori-analysis.png
+    ├── model-laboratory.png
+    └── documentation/  # six adapted screen previews
+```
+
+## Google Colab Setup
+
+1. Open [BorsaIQ_GitHub.ipynb](ml/notebooks/BorsaIQ_GitHub.ipynb) in Colab with a CPU runtime.
+2. Review [requirements-colab.txt](requirements-colab.txt). The notebook includes an earlier environment check for Python 3.13 and pinned dependencies.
+3. Put your authorized source files in `MyDrive/BorsaIQ/data/raw/`. The loading cells specify the filenames. To inspect saved results, use your own authorized copies of `data/processed/`, `reports/` and `models/final/`.
+4. Use the terminal and report binding cells to inspect saved results. The earlier Gradio prototype uses `share=True`. Skip that prototype when working with private data. The full analysis requires separately obtained inputs.
+
+## Test Status
+
+The original Colab run recorded **103 passed system checks, 0 failed, and 4 scientific warnings**. These checks cover the research workflow and terminal data. Model performance is reported in the independent test table.
+
+## Limitations and Future Work
+
+- **Four clustering warnings.** The profile experiment used fixed K=3 for every asset. The comparison used K=2 for gold, silver, Brent and WTI, and K=3 for USD/TRY and EUR/TRY. The four warnings record the different K values for the first group.
+- **Cluster balance.** Single Linkage put approximately 99.95–99.98% of observations in its largest cluster. High Silhouette scores should be interpreted with this imbalance. The K-Means profiles use original feature units: returns and SMA distances are percentages, volatility is the standard deviation of percentage returns over 20 observations, RSI uses points and Bollinger position is unitless.
+- **Timing and interpretation.** Official release dates and vintage revisions for macroeconomic series were not fully verified. Economic and geopolitical correlations are observational. Model probabilities have no verified calibration.
+- **Data rights and scope.** Raw and processed data, trained models, detailed reports and price-embedded HTML remain outside the public package. KNN artifacts may contain training samples. The terminal uses historical data and is intended for research only. It does not provide investment advice.
+- **Next work.** Verify release calendars and vintages, run walk-forward evaluation, expand approved demos and complete the separate web integration.
+
+## Developer
+
+**Abdullah Demirel** · Computer Engineering · [GitHub](https://github.com/AbdullahDemirel)
